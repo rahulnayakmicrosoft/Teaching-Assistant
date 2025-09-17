@@ -1134,14 +1134,6 @@ async function analyzeLineWithLLM(line) {
     const apiKey = localStorage.getItem('llm_api_key');
     const deploymentName = localStorage.getItem('llm_deployment_name');
     
-    console.log('LLM Config:', { 
-        hasEndpoint: !!endpoint, 
-        hasApiKey: !!apiKey,
-        hasDeploymentName: !!deploymentName,
-        endpoint: endpoint ? endpoint.substring(0, 50) + '...' : 'null',
-        deploymentName: deploymentName
-    });
-    
     if (!endpoint || !apiKey || !deploymentName) {
         console.error('LLM configuration missing');
         displayInsight('⚠️ LLM configuration incomplete. Please check Settings (endpoint, API key, and deployment name).', line, true);
@@ -2398,7 +2390,7 @@ function toggleApiKeyVisibility() {
 function loadSettings() {
     const endpoint = localStorage.getItem('llm_endpoint') || 'https://rahulnayak-aifoundry1.cognitiveservices.azure.com/';
     const apiKey = localStorage.getItem('llm_api_key') || '9lzNESLFpay7cMMPg8Jw3KRrLDgo8PvQ06HMfCIC3oFgPUBq6yebJQQJ99BHACYeBjFXJ3w3AAAAACOGJUg6';
-    const deploymentName = localStorage.getItem('llm_deployment_name') || '';
+    const deploymentName = localStorage.getItem('llm_deployment_name') || 'gpt-4o-mini';
     
     const endpointInput = document.getElementById('endpoint');
     const apiKeyInput = document.getElementById('apiKey');
@@ -3965,13 +3957,6 @@ async function callLLMForDocumentChat(question, resource) {
     const endpoint = localStorage.getItem('llm_endpoint');
     const apiKey = localStorage.getItem('llm_api_key');
     const deploymentName = localStorage.getItem('llm_deployment_name');
-    
-    console.log('Document Chat LLM Config:', { 
-        hasEndpoint: !!endpoint, 
-        hasApiKey: !!apiKey,
-        hasDeploymentName: !!deploymentName,
-        resourceName: resource.displayName
-    });
     
     if (!endpoint || !apiKey || !deploymentName) {
         console.error('LLM configuration missing for document chat');
