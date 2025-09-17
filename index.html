@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teaching Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- PDF.js library for PDF text extraction -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+    <!-- Settings Button (Persistent) -->
+    <div class="settings-header">
+        <button id="settingsBtn" class="settings-btn">⚙️ Settings</button>
+        <button id="homeBtn" class="home-btn" style="display: none;">🏠 Home</button>
+    </div>
+
+    <!-- Homepage Container -->
+    <div id="homepage" class="container">
+        <header class="main-header">
+            <h1>Teaching Assistant</h1>
+            <p>Welcome! Choose your role to get started</p>
+        </header>
+
+        <main class="role-selection">
+            <div class="role-cards">
+                <div class="role-card teacher-card">
+                    <div class="card-icon">👩‍🏫</div>
+                    <h2>Teacher</h2>
+                    <p>Manage classes, create quizzes, and access teaching resources</p>
+                    <button id="teacherBtn" class="role-btn teacher-btn">Enter as Teacher</button>
+                </div>
+
+                <div class="role-card student-card">
+                    <div class="card-icon">👨‍🎓</div>
+                    <h2>Student</h2>
+                    <p>Access resources, get support, and take quizzes</p>
+                    <button id="studentBtn" class="role-btn student-btn">Enter as Student</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Teacher Dashboard -->
+    <div id="teacherDashboard" class="dashboard-container" style="display: none;">
+        <!-- App Header (Always visible) -->
+        <header class="app-header">
+            <h1 class="app-title">Teaching Assistant</h1>
+        </header>
+        
+        <!-- Left Navigation -->
+        <nav class="dashboard-nav teacher-nav">
+            <div class="nav-header">
+                <h2>👩‍🏫 Teacher Dashboard</h2>
+            </div>
+            <ul class="nav-menu">
+                <li>
+                    <button class="nav-item teacher-nav-item active" data-section="classes">
+                        <span class="nav-icon">📚</span>
+                        <span class="nav-text">Classes</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="nav-item teacher-nav-item" data-section="resources">
+                        <span class="nav-icon">📂</span>
+                        <span class="nav-text">Resources</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="nav-item teacher-nav-item" data-section="quiz">
+                        <span class="nav-icon">📝</span>
+                        <span class="nav-text">Quiz</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-main">
+            <div class="content-header">
+                <h1 id="teacherContentTitle">Classes</h1>
+                <p id="teacherContentSubtitle">Manage your classes and get insights</p>
+            </div>
+
+            <div class="content-body">
+                <!-- Classes Section -->
+                <div id="teacher-classes-section" class="content-section active">
+                    <!-- Classes Navigation -->
+                    <div class="classes-nav">
+                        <button id="newClassTab" class="tab-btn active">➕ New Class</button>
+                        <button id="classListTab" class="tab-btn">📋 Class List</button>
+                    </div>
+
+                    <!-- New Class Tab -->
+                    <div id="newClassContent" class="tab-content active">
+                        <!-- File Upload Section -->
+                        <div class="upload-section">
+                            <div class="upload-card">
+                                <h3>📁 Upload Transcript</h3>
+                                <div class="file-upload-area">
+                                    <input type="file" id="transcriptFile" accept=".txt,.srt,.pdf,.doc,.docx" hidden>
+                                    <label for="transcriptFile" class="file-upload-label">
+                                        <div class="upload-icon">📄</div>
+                                        <p>Click to upload or drag & drop</p>
+                                        <small>Supported: .txt, .srt, .pdf, .doc, .docx files</small>
+                                    </label>
+                                </div>
+                                <div id="fileProcessing" class="file-processing" style="display: none;">
+                                    <div class="processing-spinner"></div>
+                                    <p>Processing file... Please wait.</p>
+                                </div>
+                                <div class="upload-info" id="uploadInfo" style="display: none;">
+                                    <p id="fileName"></p>
+                                    <div class="upload-actions">
+                                        <button id="startSimulation" class="btn btn-primary" disabled>🎬 Start Simulation</button>
+                                        <button id="clearFile" class="btn btn-secondary">🗑️ Clear</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Simulation Section -->
+                        <div id="simulationSection" class="simulation-section" style="display: none;">
+                            <!-- Controls -->
+                            <div class="simulation-controls">
+                                <button id="playPauseBtn" class="control-btn">▶️ Play</button>
+                                <button id="stopBtn" class="control-btn">⏹️ Stop</button>
+                                <div class="progress-info">
+                                    <span id="currentLine">0</span> / <span id="totalLines">0</span>
+                                    <div class="progress-bar">
+                                        <div id="progressFill" class="progress-fill"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Simulation Panels -->
+                            <div class="simulation-panels">
+                                <!-- Left Panel: Transcript -->
+                                <div class="transcript-panel">
+                                    <h4>📝 Transcript</h4>
+                                    <div id="transcriptContent" class="transcript-content">
+                                        <!-- Transcript lines will be displayed here -->
+                                    </div>
+                                </div>
+
+                                <!-- Right Panel: Insights -->
+                                <div class="insights-panel">
+                                    <h4>💡 AI Teaching Insights</h4>
+                                    <div id="insightsContent" class="insights-content">
+                                        <!-- AI insights will be displayed here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Class List Tab -->
+                    <div id="classListContent" class="tab-content">
+                        <div class="class-list-section">
+                            <h3>📚 Class List</h3>
+                            <div class="class-list-table">
+                                <table id="classesTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Class Name</th>
+                                            <th>In Class Insights</th>
+                                            <th>Post Class Insights</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="classesTableBody">
+                                        <!-- Classes will be displayed here -->
+                                    </tbody>
+                                </table>
+                                <div id="noClassesMessage" class="no-data-message">
+                                    <div class="no-data-icon">📭</div>
+                                    <p>No classes uploaded yet.</p>
+                                    <small>Upload and simulate a transcript in the New Class tab to see it here!</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resources Section -->
+                <div id="teacher-resources-section" class="content-section">
+                    <div class="resources-container">
+                        <div class="section-header">
+                            <h3>📂 Teaching Resources</h3>
+                            <p>Upload and manage your educational materials</p>
+                        </div>
+                        
+                        <!-- Upload Section -->
+                        <div class="resource-upload-section">
+                            <div class="upload-card resource-upload-card">
+                                <h4>📤 Upload New Resource</h4>
+                                <div class="resource-file-upload-area">
+                                    <input type="file" id="resourceFile" accept=".pdf,.ppt,.pptx,.doc,.docx" hidden multiple>
+                                    <label for="resourceFile" class="resource-file-upload-label">
+                                        <div class="upload-icon">📚</div>
+                                        <p>Click to upload educational materials</p>
+                                        <small>Supported: PDF, PPT, PPTX, DOC, DOCX files</small>
+                                    </label>
+                                </div>
+                                <div id="resourceFileProcessing" class="file-processing" style="display: none;">
+                                    <div class="processing-spinner"></div>
+                                    <p>Processing files... Please wait.</p>
+                                </div>
+                                <div class="resource-upload-info" id="resourceUploadInfo" style="display: none;">
+                                    <p id="resourceUploadStatus"></p>
+                                    <div class="upload-actions">
+                                        <button id="clearResourceFiles" class="btn btn-secondary">🗑️ Clear</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Resources List Section -->
+                        <div class="resources-list-section">
+                            <div class="resources-header">
+                                <h4>📋 Uploaded Resources</h4>
+                                <div class="resources-stats">
+                                    <span id="totalResourcesCount">0</span> files • 
+                                    <span id="totalResourcesSize">0 MB</span>
+                                </div>
+                            </div>
+                            
+                            <div class="resources-table-container">
+                                <table id="resourcesTable" class="resources-table">
+                                    <thead>
+                                        <tr>
+                                            <th>File Name</th>
+                                            <th>Type</th>
+                                            <th>Size</th>
+                                            <th>Upload Date</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="resourcesTableBody">
+                                        <!-- Resources will be displayed here -->
+                                    </tbody>
+                                </table>
+                                
+                                <div id="noResourcesMessage" class="no-data-message">
+                                    <div class="no-data-icon">📂</div>
+                                    <p>No resources uploaded yet</p>
+                                    <small>Upload your first educational material to get started!</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz Section -->
+                <div id="teacher-quiz-section" class="content-section">
+                    <div class="quiz-container">
+                        <!-- New Quiz Creation -->
+                        <div class="quiz-creation-section">
+                            <h3>📝 Create New Quiz</h3>
+                            <div class="quiz-form">
+                                <div class="form-group">
+                                    <label for="quizTitle">Quiz Title:</label>
+                                    <input type="text" id="quizTitle" placeholder="Enter quiz title (e.g., Week 1 Assessment)">
+                                </div>
+                                
+                                <div class="content-selection">
+                                    <h4>📚 Select Content Sources</h4>
+                                    <div class="source-options">
+                                        <div class="source-group">
+                                            <label class="source-label">
+                                                <input type="checkbox" id="includeTranscripts" checked>
+                                                <span>Include Class Transcripts</span>
+                                            </label>
+                                            <div id="transcriptsList" class="source-list">
+                                                <!-- Available transcripts will be listed here -->
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="source-group">
+                                            <label class="source-label">
+                                                <input type="checkbox" id="includeResources" checked>
+                                                <span>Include Resource Documents</span>
+                                            </label>
+                                            <div id="resourcesList" class="source-list">
+                                                <!-- Available resources will be listed here -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="quiz-actions">
+                                    <button id="generateQuiz" class="btn btn-primary">🤖 Generate Quiz (5 Questions)</button>
+                                    <div id="quizGenerating" class="generating-status" style="display: none;">
+                                        <div class="loading-spinner"></div>
+                                        <p>Generating quiz from selected content... Please wait.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Quiz List -->
+                        <div class="quiz-list-section">
+                            <div class="quiz-list-header">
+                                <h3>📋 Created Quizzes</h3>
+                                <div class="quiz-stats">
+                                    <span id="totalQuizzes">0</span> quizzes created
+                                </div>
+                            </div>
+                            
+                            <div class="quiz-table-container">
+                                <table id="quizzesTable" class="quiz-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Quiz Title</th>
+                                            <th>Created Date</th>
+                                            <th>Questions</th>
+                                            <th>Total Marks</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="quizzesTableBody">
+                                        <!-- Created quizzes will be displayed here -->
+                                    </tbody>
+                                </table>
+                                
+                                <div id="noQuizzesMessage" class="no-data-message">
+                                    <div class="no-data-icon">📝</div>
+                                    <p>No quizzes created yet</p>
+                                    <small>Generate your first quiz from class transcripts and resources!</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="studentDashboard" class="dashboard-container" style="display: none;">
+        <!-- App Header (Always visible) -->
+        <header class="app-header">
+            <h1 class="app-title">Teaching Assistant</h1>
+        </header>
+        
+        <!-- Left Navigation -->
+        <nav class="dashboard-nav student-nav">
+            <div class="nav-header">
+                <h2>👨‍🎓 Student Dashboard</h2>
+            </div>
+            <ul class="nav-menu">
+                <li>
+                    <button class="nav-item student-nav-item active" data-section="resources">
+                        <span class="nav-icon">📚</span>
+                        <span class="nav-text">Resources</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="nav-item student-nav-item" data-section="support">
+                        <span class="nav-icon">💬</span>
+                        <span class="nav-text">Support</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="nav-item student-nav-item" data-section="quiz">
+                        <span class="nav-icon">📝</span>
+                        <span class="nav-text">Quiz</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-main">
+            <div class="content-header">
+                <h1 id="studentContentTitle">Resources</h1>
+                <p id="studentContentSubtitle">Access your study materials and class notes</p>
+            </div>
+
+            <div class="content-body">
+                <!-- Resources Section -->
+                <div id="student-resources-section" class="content-section active">
+                    <div class="resources-header">
+                        <h3>📚 Study Resources</h3>
+                        <div class="resources-stats">
+                            <span id="studentResourceCount">0</span> resources available
+                        </div>
+                    </div>
+                    
+                    <div class="resource-filters">
+                        <div class="filter-group">
+                            <label for="resourceSourceFilter">Filter by source:</label>
+                            <select id="resourceSourceFilter">
+                                <option value="">All Sources</option>
+                                <option value="transcript">Class Transcripts</option>
+                                <option value="resource">Additional Resources</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="resourceTypeFilter">Filter by type:</label>
+                            <select id="resourceTypeFilter">
+                                <option value="">All Types</option>
+                                <option value="pdf">PDF Documents</option>
+                                <option value="ppt">Presentations</option>
+                                <option value="doc">Word Documents</option>
+                                <option value="txt">Text Files</option>
+                            </select>
+                        </div>
+                        <div class="search-group">
+                            <input type="text" id="resourceSearchInput" placeholder="Search resources...">
+                            <button id="resourceSearchBtn" class="btn btn-secondary">🔍</button>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-table-container">
+                        <table id="studentResourcesTable" class="resource-table">
+                            <thead>
+                                <tr>
+                                    <th>Resource Name</th>
+                                    <th>Type</th>
+                                    <th>Upload Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentResourcesTableBody">
+                                <!-- Resources will be displayed here -->
+                            </tbody>
+                        </table>
+                        
+                        <div id="noStudentResourcesMessage" class="no-data-message">
+                            <div class="no-data-icon">📚</div>
+                            <p>No resources available yet</p>
+                            <small>Resources uploaded by teachers will appear here</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support Section -->
+                <div id="student-support-section" class="content-section">
+                    <div class="support-chat-container">
+                        <div class="chat-header">
+                            <div class="chat-header-content">
+                                <div class="chat-title">
+                                    <span class="chat-icon">🤖</span>
+                                    <h3>AI Study Assistant</h3>
+                                </div>
+                                <div class="chat-subtitle">Ask questions about your course materials and get instant answers</div>
+                            </div>
+                            <div class="chat-status" id="chatStatus">
+                                <span class="status-indicator" id="statusIndicator"></span>
+                                <span id="statusText">Ready to help</span>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-messages-container" id="chatMessagesContainer">
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="chat-message bot-message welcome-message">
+                                    <div class="message-avatar">🤖</div>
+                                    <div class="message-content">
+                                        <div class="message-text">
+                                            Welcome to your AI Study Assistant! I can help you with questions about:
+                                            <ul>
+                                                <li>📚 Class transcripts and lectures</li>
+                                                <li>📖 Course resources and materials</li>
+                                                <li>💡 Concept explanations and clarifications</li>
+                                                <li>🔍 Finding specific information from your materials</li>
+                                            </ul>
+                                            Just type your question below and I'll search through all available course content to give you an accurate answer!
+                                        </div>
+                                        <div class="message-time" id="welcomeTime"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-container">
+                            <div class="chat-input-wrapper">
+                                <input type="text" id="chatInput" class="chat-input" placeholder="Ask a question about your course materials..." maxlength="500">
+                                <button id="sendChatMessage" class="chat-send-btn">
+                                    <span class="send-icon">📤</span>
+                                </button>
+                            </div>
+                            <div class="chat-input-footer">
+                                <div class="input-counter">
+                                    <span id="charCount">0</span>/500 characters
+                                </div>
+                                <div class="powered-by">
+                                    Powered by AI • Sources: Class transcripts & resources
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz Section -->
+<div id="student-quiz-section" class="content-section">
+    <h2>📝 Available Quizzes</h2>
+    <p>Take quizzes created by your teacher and get instant AI-powered feedback.</p>
+    
+    <div class="quiz-container">
+        <div class="quiz-table-wrapper">
+            <table class="data-table" id="studentQuizTable">
+                <thead>
+                    <tr>
+                        <th>Quiz Name</th>
+                        <th>Created</th>
+                        <th>Your Score</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="studentQuizTableBody">
+                    <tr>
+                        <td colspan="4" class="no-data">No quizzes available yet</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Quiz Attempt Modal -->
+<div id="quizAttemptModal" class="modal">
+    <div class="modal-content large-modal">
+        <div class="modal-header">
+            <h3 id="attemptQuizTitle">Quiz Attempt</h3>
+            <span class="close-btn" onclick="closeQuizAttemptModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="quiz-info">
+                <p><strong>Topic:</strong> <span id="attemptQuizTopic"></span></p>
+                <p><strong>Instructions:</strong> Answer all questions to the best of your ability. Each question is worth 20 marks.</p>
+            </div>
+            
+            <div class="quiz-questions-container" id="quizQuestionsContainer">
+                <!-- Questions will be populated here -->
+            </div>
+            
+            <div class="quiz-submit-section">
+                <button type="button" class="btn btn-primary" id="submitQuizBtn" onclick="submitQuizAttempt()">
+                    Submit Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quiz Results Modal -->
+<div id="quizResultsModal" class="modal">
+    <div class="modal-content large-modal">
+        <div class="modal-header">
+            <h3>Quiz Results</h3>
+            <span class="close-btn" onclick="closeQuizResultsModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="results-summary">
+                <div class="total-score">
+                    <h4>Total Score: <span id="totalScore"></span></h4>
+                </div>
+            </div>
+            
+            <div class="results-details" id="resultsDetails">
+                <!-- Detailed results will be populated here -->
+            </div>
+            
+            <div class="results-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeQuizResultsModal()">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Quiz Details Modal -->
+    <div id="quizDetailsModal" class="modal">
+        <div class="modal-content quiz-modal-content">
+            <div class="modal-header">
+                <h2>📝 Quiz Details</h2>
+                <span class="close" id="closeQuizDetails">&times;</span>
+            </div>
+            <div class="modal-body scrollable-modal-body">
+                <div class="quiz-info">
+                    <h4 id="quizDetailsTitle"></h4>
+                    <p id="quizDetailsInfo"></p>
+                </div>
+                <div id="quizQuestionsContent" class="quiz-questions-content scrollable-content">
+                    <!-- Quiz questions and answers will be displayed here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="exportQuiz" class="btn btn-secondary">📥 Export Quiz</button>
+                <button id="editQuiz" class="btn btn-primary">✏️ Edit Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- In-Class Insights Modal -->
+    <div id="inClassInsightsModal" class="modal">
+        <div class="modal-content insights-modal">
+            <div class="modal-header">
+                <h2>💡 In-Class Insights</h2>
+                <span class="close" id="closeInClassInsights">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="insights-info">
+                    <h4 id="insightsClassName"></h4>
+                    <p id="insightsClassInfo"></p>
+                </div>
+                <div id="inClassInsightsList" class="insights-list">
+                    <!-- In-class insights will be displayed here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="exportInClassInsights" class="btn btn-secondary">📥 Export Insights</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Post-Class Analysis Modal -->
+    <div id="postClassAnalysisModal" class="modal">
+        <div class="modal-content analysis-modal-content">
+            <div class="modal-header">
+                <h2>📊 Post-Class Analysis</h2>
+                <span class="close" id="closePostClassAnalysis">&times;</span>
+            </div>
+            <div class="modal-body scrollable-modal-body">
+                <div class="analysis-info">
+                    <h4 id="analysisClassName"></h4>
+                    <p id="analysisClassInfo"></p>
+                </div>
+                <div id="analysisLoadingSection" class="analysis-loading" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <p>Analyzing entire transcript... This may take a moment.</p>
+                </div>
+                <div id="postClassAnalysisContent" class="analysis-content scrollable-content">
+                    <!-- Post-class analysis will be displayed here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="exportPostClassAnalysis" class="btn btn-secondary">📥 Export Analysis</button>
+                <button id="regenerateAnalysis" class="btn btn-primary">🔄 Regenerate Analysis</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>LLM Connection Settings</h2>
+                <span class="close" id="closeSettings">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="endpoint">LLM Endpoint:</label>
+                    <input type="text" id="endpoint" value="https://rahulnayak-aifoundry1.cognitiveservices.azure.com/" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="apiKey">API Key:</label>
+                    <input type="password" id="apiKey" value="9lzNESLFpay7cMMPg8Jw3KRrLDgo8PvQ06HMfCIC3oFgPUBq6yebJQQJ99BHACYeBjFXJ3w3AAAAACOGJUg6" readonly>
+                    <button type="button" id="toggleApiKey" class="toggle-btn">Show</button>
+                </div>
+                <div class="form-group">
+                    <label for="deploymentName">Deployment Name:</label>
+                    <input type="text" id="deploymentName" placeholder="e.g., gpt-4, gpt-35-turbo">
+                </div>
+                <div class="connection-status" id="connectionStatus">
+                    <!-- Status will be displayed here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="testConnectionBtn" class="btn btn-secondary">Test Connection</button>
+                <button id="saveSettingsBtn" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resource Chat Modal -->
+    <div id="resourceChatModal" class="modal">
+        <div class="modal-content chat-modal-content">
+            <div class="modal-header">
+                <h2 id="chatModalTitle">Chat with Document</h2>
+                <span class="close" onclick="closeChatModal()">&times;</span>
+            </div>
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-message assistant-message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <p>Hello! I'm here to help you with questions about this document. What would you like to know?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <div class="chat-input-wrapper">
+                        <input type="text" id="resourceChatInput" placeholder="Ask a question about this document..." onkeypress="handleChatKeyPress(event)">
+                        <button id="sendChatBtn" onclick="sendResourceChatMessage()">
+                            <span class="send-icon">➤</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Marks Modal -->
+    <div id="studentMarksModal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h3>📊 Student Quiz Results</h3>
+                <span class="close-btn" onclick="closeStudentMarksModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="quiz-info">
+                    <p><strong>Quiz:</strong> <span id="marksQuizTitle"></span></p>
+                    <p><strong>Total Students:</strong> <span id="totalStudents">0</span> | 
+                       <strong>Completed:</strong> <span id="completedStudents">0</span></p>
+                </div>
+                
+                <div class="student-marks-container" id="studentMarksContainer">
+                    <div class="no-data" id="noMarksData">No student submissions yet</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

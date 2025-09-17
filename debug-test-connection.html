@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Test Connection</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .debug-info { background: #fff3cd; padding: 15px; margin: 10px 0; border-left: 4px solid #ffc107; }
+        .steps { background: #e8f5e8; padding: 15px; margin: 10px 0; border-left: 4px solid #28a745; }
+        code { background: #f8f9fa; padding: 2px 5px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <h1>Debug: Test Connection Button</h1>
+    
+    <div class="debug-info">
+        <h3>🔍 I've added debugging to help identify the issue:</h3>
+        <p>The JavaScript now logs detailed information to the browser console when you interact with the settings modal.</p>
+    </div>
+    
+    <div class="steps">
+        <h3>🧪 How to debug:</h3>
+        <ol>
+            <li><strong>Open your browser's Developer Tools:</strong>
+                <ul>
+                    <li>Press <code>F12</code> or <code>Ctrl+Shift+I</code></li>
+                    <li>Or right-click → "Inspect" → go to "Console" tab</li>
+                </ul>
+            </li>
+            <li><strong>Open the Teaching Assistant app</strong> (index.html)</li>
+            <li><strong>Click the "⚙️ Settings" button</strong></li>
+            <li><strong>Check the console</strong> - you should see:
+                <ul>
+                    <li>"Test connection event listener attached" (if button found)</li>
+                    <li>OR "Test connection button not found" (if there's an issue)</li>
+                </ul>
+            </li>
+            <li><strong>Click the "Test Connection" button</strong></li>
+            <li><strong>Check the console again</strong> - you should see:
+                <ul>
+                    <li>"Test connection button clicked!"</li>
+                    <li>"testLLMConnection function called"</li>
+                    <li>Element status information</li>
+                    <li>"Connection test started"</li>
+                    <li>"Connection test completed" (after 1.5 seconds)</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+    
+    <div class="debug-info">
+        <h3>📋 What to look for:</h3>
+        <ul>
+            <li><strong>If you see "Test connection button not found"</strong> → The HTML element ID doesn't match</li>
+            <li><strong>If you don't see "Test connection button clicked!"</strong> → Event listener isn't working</li>
+            <li><strong>If you see "Settings elements not found"</strong> → The connectionStatus div is missing</li>
+            <li><strong>If everything logs but nothing shows on screen</strong> → CSS styling issue</li>
+        </ul>
+    </div>
+    
+    <p><strong>After testing, please let me know what messages you see in the console!</strong></p>
+    
+    <a href="index.html" style="background: #007acc; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">
+        Open Teaching Assistant App (with debugging)
+    </a>
+</body>
+</html>

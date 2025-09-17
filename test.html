@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Teaching Assistant</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-info { background: #f0f8ff; padding: 15px; margin: 10px 0; border-left: 4px solid #007acc; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Teaching Assistant - Testing Page</h1>
+    <div class="test-info">
+        <h3>How to test the homepage buttons:</h3>
+        <ol>
+            <li>Open <code>index.html</code> in your browser</li>
+            <li>You should see the homepage with "Enter as Teacher" and "Enter as Student" buttons</li>
+            <li>Click "Enter as Teacher" - should navigate to the teacher dashboard</li>
+            <li>Click the "🏠 Home" button to return to homepage</li>
+            <li>Click "Enter as Student" - should navigate to the student dashboard</li>
+        </ol>
+    </div>
+    
+    <div class="test-info">
+        <h3>What was fixed:</h3>
+        <ul>
+            <li class="success">✅ Added event listeners for homepage buttons</li>
+            <li class="success">✅ Fixed dashboard navigation to properly show/hide homepage</li>
+            <li class="success">✅ Added Home button visibility toggle</li>
+            <li class="success">✅ Updated showDashboard function to handle all dashboard types</li>
+        </ul>
+    </div>
+    
+    <p><strong>The homepage navigation should now work correctly!</strong></p>
+    
+    <a href="index.html" style="background: #007acc; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">
+        Open Teaching Assistant App
+    </a>
+</body>
+</html>

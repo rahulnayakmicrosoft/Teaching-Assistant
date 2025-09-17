@@ -1,0 +1,28 @@
+Good morning everyone, welcome to today's calculus class.
+Today we'll be covering derivatives and their applications.
+Can anyone tell me what a derivative represents?
+Yes, Sarah? That's correct, it represents the rate of change.
+Let me show you this on the whiteboard.
+The derivative of x squared is 2x.
+Does everyone understand this concept so far?
+I see some confused faces in the back row.
+Let me try to explain it differently using a real-world example.
+Think about the speedometer in your car.
+The speedometer shows your instantaneous rate of change of position.
+This is exactly what a derivative represents.
+Now let's try some practice problems together.
+Who would like to come up and solve the first problem?
+Great, Michael, please come to the board.
+Write down the derivative of 3x cubed plus 2x.
+Take your time and think through each step.
+That's right, the answer is 9x squared plus 2.
+Excellent work! Let's try another one.
+The derivative of sine x is cosine x.
+This is one of the fundamental trigonometric derivatives.
+Are there any questions before we move on to applications?
+I want to make sure everyone understands before we continue.
+Applications of derivatives include finding maximum and minimum values.
+We use derivatives to optimize functions in real-world problems.
+For homework, please complete problems 1 through 10 in chapter 3.
+We'll review these at the beginning of next class.
+Thank you all for your attention today, see you next time.
